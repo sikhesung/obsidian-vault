@@ -41,6 +41,9 @@ if (n < 0 || (size_t)n >= cap) return -1;  /* 잘려도 "쓰려던 길이"를 �
 
 - `Content-Length`가 있어야 받는 쪽이 본문 끝을 안다 → 그래야 연결을 재사용(keep-alive)할 수 있다.
 - 405를 보낼 때는 **`Allow` 헤더 필수**(RFC 9110). 자원마다 값이 다르다(`/api/echo`는 `POST`, 정적은 `GET, HEAD`).
+- `Content-Length`는 본문 **바이트 수와 정확히 같아야** 한다. 본문이 `3`이면 1, `3\n`이면 2. 예: `<h1>400 Bad Request</h1>\n`은 25, `<h1>405 Method Not Allowed</h1>\n`은 32.
+- 오류 응답도 `http_append_error`로 만들면 `Content-Type`·`Content-Length`·`Connection`이 항상 들어간다. 앱 오류는 `extra_headers`에 `X-Instance`(405면 `Allow`도)를 넣는다.
+- MIME: `.js`는 `text/javascript`(RFC 9239, `application/javascript`는 옛 표기), `.ico`는 `image/x-icon`.
 - HEAD는 헤더(길이 포함)는 GET과 같고 본문만 없다.
 - 시계가 있는 서버는 `Date`를 보내야 한다(RFC 9110).
 
