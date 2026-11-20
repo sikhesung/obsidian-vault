@@ -43,3 +43,12 @@ await dv.view("템플릿/경과일")
 - [[11 웹 서버 만들기 학습 지도]]
 - [[TCP 바이트 스트림과 HTTP 파싱]]
 - [[Reverse Proxy와 로드 밸런싱]]
+
+---
+
+## 추가 관찰 (2026-11-20 Tiny 재현)
+
+출처: Gemini(Antigravity) 대화
+
+1. **Tiny `..` 경로 탈출 실제 확인:** `classic/` 디렉터리에서 `./tiny 8000`을 띄운 뒤 `curl --path-as-is -i http://localhost:8000/../Makefile`을 보내자, `parse_uri()`가 `..`를 거르지 못해 웹 루트 바깥의 `Makefile`이 `HTTP/1.0 200 OK`로 그대로 노출되었다.
+2. **팀 과제(`jungle-webserver`)에서의 CGI 대체 결정:** `poll()` 단일 이벤트 루프 안에서 CGI용 `fork()` 파이프와 `waitpid()`를 쓰면 이벤트 루프가 블로킹될 위험이 있어, 팀 설계에서는 CGI 대신 내장 앱 라우트(`app.c`: `GET /api/add`, `POST /api/echo`)로 처리하기로 합의했다.
