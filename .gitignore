@@ -1,0 +1,10 @@
+# 기기마다 다른 옵시디언 화면/창 상태 (동기화하면 충돌만 남)
+.obsidian/workspace*.json
+.obsidian/workspace
+# 설정 백업 파일
+.obsidian/*.bak*
+# 휴지통·OS 잡파일
+.trash/
+.DS_Store
+Thumbs.db
+desktop.ini

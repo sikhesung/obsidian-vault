@@ -1,0 +1,15 @@
+/* 왼쪽 파일 탐색기에서 이미지 파일을 숨깁니다.
+   파일은 그대로 있으므로 노트에 넣은 이미지(![[그림.png]])는 정상적으로 보입니다.
+   숨길 확장자를 바꾸려면 아래 목록에 [data-path$=".확장자" i]를 추가하거나 지우세요. (i = 대소문자 구분 안 함) */
+.nav-files-container .tree-item.nav-file:has(> .nav-file-title:is(
+  [data-path$=".png" i],
+  [data-path$=".jpg" i],
+  [data-path$=".jpeg" i],
+  [data-path$=".gif" i],
+  [data-path$=".webp" i],
+  [data-path$=".bmp" i],
+  [data-path$=".svg" i],
+  [data-path$=".avif" i]
+)) {
+  display: none;
+}

@@ -1,0 +1,19 @@
+/* 왼쪽 파일 탐색기의 맨 바깥(vault 최상단)에는 아래 5개만 보이게 합니다.
+     📁 위키   📁 템플릿   📄 학습 위키 가이드   📄 CLAUDE   📄 Home
+   위키·템플릿 폴더 안의 내용은 그대로 보이고, 기존처럼 펼치고 접을 수 있습니다.
+   나머지 최상단 파일은 지워지지 않고 탐색기에서만 숨겨집니다. (검색·빠른 전환·링크로는 열 수 있음)
+
+   최상단 항목은 경로(data-path)에 "/"가 없다는 점으로 구분합니다.
+   (위키 안의 노트는 "위키/C언어/const.md"처럼 "/"가 들어가므로 영향을 받지 않습니다.)
+
+   보이게 할 항목을 추가하려면 아래 :not(...) 목록에 [data-path="이름"]을 추가하세요.
+   (폴더는 폴더 이름, 파일은 확장자까지: 예) [data-path="메모.md"]) */
+.nav-files-container .tree-item:has(> :is(.nav-file-title, .nav-folder-title)[data-path]:not([data-path*="/"]):not(
+  [data-path="위키"],
+  [data-path="템플릿"],
+  [data-path="학습 위키 가이드.md"],
+  [data-path="CLAUDE.md"],
+  [data-path="Home.md"]
+)) {
+  display: none;
+}

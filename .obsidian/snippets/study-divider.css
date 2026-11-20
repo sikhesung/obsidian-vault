@@ -1,0 +1,27 @@
+/* 노트의 구분선(---)을 반투명한 얇은 선으로 보이게 합니다. */
+body {
+  --hr-color: rgba(128, 128, 128, 0.35);
+  --hr-thickness: 1px;
+}
+
+/* 속성(프론트매터) 영역 아래에 같은 반투명 선을 깝니다.
+   노트 본문에 줄을 추가하지 않으므로 커서가 들어갈 자리가 생기지 않습니다. */
+.metadata-container {
+  border-bottom: var(--hr-thickness) solid var(--hr-color);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+/* 속성 창 tags 칸의 모든 태그 글자를 흰색으로 표시합니다. */
+.metadata-property[data-property-key="tags"] .multi-select-pill,
+.metadata-property[data-property-key="tags"] .multi-select-pill-content {
+  color: #ffffff;
+}
+
+/* 속성이 없는 노트에는 선을 그리지 않습니다. */
+.metadata-container:empty,
+.metadata-container[data-property-count="0"] {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}

@@ -1,0 +1,19 @@
+/* 그래프 뷰 꾸미기: 옅은 선, 보라 강조, 은은한 배경 */
+.graph-view.color-line            { color: rgba(120, 130, 155, 0.22); }
+.graph-view.color-line-highlight  { color: #5a5ece; }
+.graph-view.color-fill            { color: #a3abbd; }
+.graph-view.color-fill-highlight  { color: #5a5ece; }
+.graph-view.color-fill-focused    { color: #5a5ece; }
+.graph-view.color-circle          { color: #5a5ece; }
+.graph-view.color-arrow           { color: rgba(120, 130, 155, 0.4); }
+.graph-view.color-text            { color: var(--text-muted); }
+
+.theme-dark .graph-view.color-line { color: rgba(170, 180, 210, 0.16); }
+.theme-dark .graph-view.color-fill { color: #6b7389; }
+
+.workspace-leaf-content[data-type="graph"] .view-content,
+.workspace-leaf-content[data-type="localgraph"] .view-content {
+  background: radial-gradient(ellipse at center,
+    color-mix(in srgb, #5a5ece 7%, var(--background-primary)) 0%,
+    var(--background-primary) 70%);
+}

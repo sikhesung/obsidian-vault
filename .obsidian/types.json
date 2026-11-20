@@ -1,0 +1,8 @@
+{
+  "types": {
+    "studied": "date",
+    "reviewed": "multitext",
+    "cssclasses": "multitext",
+    "tags": "tags"
+  }
+}

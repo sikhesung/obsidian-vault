@@ -1,0 +1,65 @@
+{
+  "collapse-filter": false,
+  "search": "path:\"위키/정글 학습노트\" -file:\"내가 헷갈렸던 부분\" -file:\"마지막 기록에서 남은 질문\" -file:\"어제와 비교한 성장\" -file:\"PintOS와 Codex 대화\" -file:\"초기 학습과 ChatGPT 대화\"",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": true,
+  "showOrphans": false,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "file:\"학습 지도\"",
+      "color": {
+        "a": 1,
+        "rgb": 5922510
+      }
+    },
+    {
+      "query": "path:\"날짜별 기록\"",
+      "color": {
+        "a": 1,
+        "rgb": 12103324
+      }
+    },
+    {
+      "query": "path:\"01 웹 미니 프로젝트\" OR path:\"10 미니 리액트\"",
+      "color": {
+        "a": 1,
+        "rgb": 7317724
+      }
+    },
+    {
+      "query": "path:\"02 알고리즘 기초\" OR path:\"03 트리·그래프·DP\"",
+      "color": {
+        "a": 1,
+        "rgb": 14916442
+      }
+    },
+    {
+      "query": "path:\"04 C와 연결 리스트\" OR path:\"05 CSAPP와 어셈블리\" OR path:\"06 Malloc Lab\"",
+      "color": {
+        "a": 1,
+        "rgb": 8241038
+      }
+    },
+    {
+      "query": "path:\"07 PintOS\" OR path:\"08 PintOS\" OR path:\"09 PintOS\"",
+      "color": {
+        "a": 1,
+        "rgb": 14252923
+      }
+    }
+  ],
+  "collapse-display": false,
+  "showArrow": false,
+  "textFadeMultiplier": -0.2,
+  "nodeSizeMultiplier": 1.2,
+  "lineSizeMultiplier": 0.7,
+  "collapse-forces": false,
+  "centerStrength": 0.5,
+  "repelStrength": 12,
+  "linkStrength": 1,
+  "linkDistance": 180,
+  "scale": 0.1305106406023869,
+  "close": true
+}

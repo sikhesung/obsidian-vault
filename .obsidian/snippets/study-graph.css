@@ -1,0 +1,9 @@
+/* 그래프 뷰 꾸미기: 무지개 순서 색 + 깔끔한 중립 선 */
+.graph-view.color-line            { color: rgba(130, 138, 155, 0.35); }
+.graph-view.color-line-highlight  { color: var(--text-normal); }
+.graph-view.color-fill            { color: #a3abbd; }
+.graph-view.color-fill-highlight  { color: var(--text-normal); }
+.graph-view.color-circle          { color: var(--text-normal); }
+.graph-view.color-arrow           { color: rgba(130, 138, 155, 0.5); }
+.graph-view.color-text            { color: var(--text-normal); }
+.theme-dark .graph-view.color-line { color: rgba(180, 188, 210, 0.22); }

@@ -1,0 +1,28 @@
+{
+    "highlighterStyle":  "rounded",
+    "highlighterMethods":  "inline-styles",
+    "highlighters":  {
+                         "Lime":  "#9EEF2C4D",
+                         "YellowLime":  "#CEEF2C4D",
+                         "Yellow":  "#EFDE2A4D",
+                         "GreenLime":  "#6BEF2A4D",
+                         "Green":  "#3AEF2A4D",
+                         "SpringGreen":  "#2AEF4A4D",
+                         "Mint":  "#2AEF7C4D",
+                         "Blue":  "#2A9DEF4D",
+                         "Violet":  "#7C2AEF4D",
+                         "Magenta":  "#EF2A9D4D"
+                     },
+    "highlighterOrder":  [
+                             "Lime",
+                             "YellowLime",
+                             "Yellow",
+                             "GreenLime",
+                             "Green",
+                             "SpringGreen",
+                             "Mint",
+                             "Blue",
+                             "Violet",
+                             "Magenta"
+                         ]
+}

@@ -1,0 +1,8 @@
+/* 표 안의 인라인 코드(`int (*f)(void)` 같은 것)가 중간에 줄바꿈되지 않도록 합니다.
+   읽기 화면과 수정 화면(라이브 프리뷰)의 표 모두에 적용됩니다.
+   코드가 아주 길면 그 칸이 넓어지고 다른 칸이 좁아집니다. */
+:is(.markdown-rendered, .markdown-preview-view, .markdown-source-view) table code,
+.markdown-source-view .table-cell-wrapper code,
+.markdown-source-view .cm-table-widget .cm-inline-code {
+  white-space: nowrap;
+}

@@ -1,0 +1,13 @@
+{
+  "enabledCssSnippets": [
+    "study-divider",
+    "study-code-sync",
+    "study-table-code",
+    "study-hide-images",
+    "study-explorer-root",
+    "study-graph"
+  ],
+  "cssTheme": "Blue Topaz",
+  "baseFontSize": 15,
+  "showRibbon": true
+}

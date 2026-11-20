@@ -1,0 +1,67 @@
+/* 읽기 화면의 코드 블록 색을 '수정 화면' 색에 맞춥니다. (Blue Topaz 기준)
+
+   Blue Topaz의 수정 화면(CodeMirror)은 이렇게 칠합니다.
+     변수·함수 호출 이름 → --code-variable      자료형(int, double) → --code-keyword
+     키워드(const, if)   → --code-keyword       함수 정의 이름       → --code-function
+     연산자(*, =)        → --code-operator      괄호·쉼표·세미콜론   → 기본 글자색(--code-normal)
+     #include 같은 전처리 → --code-meta         NULL, true 같은 상수 → --code-atom
+     숫자 → --code-value   문자열 → --code-string   주석 → --code-comment
+
+   읽기 화면(Prism)은 분류 기준이 달라서, 아래에서 같은 색이 나오도록 다시 칠합니다. */
+
+/* 범위: 언어가 지정된 코드 블록 (```c, ```python 등) */
+body :is(.markdown-preview-view, .markdown-rendered) pre[class*="language-"] > code {
+  /* 따로 분류되지 않은 이름(변수 등)은 수정 화면처럼 변수 색 */
+  color: var(--code-variable);
+}
+
+/* 일반 텍스트 코드 블록은 기본 글자색 유지 */
+body :is(.markdown-preview-view, .markdown-rendered) pre:is(.language-text, .language-plaintext, .language-txt) > code {
+  color: var(--code-normal);
+}
+
+body :is(.markdown-preview-view, .markdown-rendered) pre[class*="language-"] > code :is(.token.keyword, .token.type, .token.builtin) {
+  color: var(--code-keyword);
+}
+
+body :is(.markdown-preview-view, .markdown-rendered) pre[class*="language-"] > code :is(.token.function, .token.class-name, .token.variable, .token.parameter) {
+  color: var(--code-variable);
+}
+
+body :is(.markdown-preview-view, .markdown-rendered) pre[class*="language-"] > code .token.operator {
+  color: var(--code-operator);
+  background: transparent;
+}
+
+/* 포인터의 *: 수정 화면은 자료형(double, int 등) 바로 뒤의 *를 자료형과 같은 키워드 색으로 칠합니다.
+   (예: const double *p, double * const p, char **argv)
+   곱셈의 *(a * b)는 앞의 규칙대로 연산자 색입니다. */
+body :is(.markdown-preview-view, .markdown-rendered) pre[class*="language-"] > code .token.keyword + .token.operator,
+body :is(.markdown-preview-view, .markdown-rendered) pre[class*="language-"] > code .token.keyword + .token.operator + .token.operator,
+body :is(.markdown-preview-view, .markdown-rendered) pre[class*="language-"] > code .token.keyword + .token.operator + .token.operator + .token.operator {
+  color: var(--code-keyword);
+}
+
+body :is(.markdown-preview-view, .markdown-rendered) pre[class*="language-"] > code .token.punctuation {
+  color: var(--code-normal);
+}
+
+body :is(.markdown-preview-view, .markdown-rendered) pre[class*="language-"] > code :is(.token.macro, .token.directive, .token.directive-hash, .token.macro .token.string, .token.macro .token.punctuation) {
+  color: var(--code-meta);
+}
+
+body :is(.markdown-preview-view, .markdown-rendered) pre[class*="language-"] > code :is(.token.constant, .token.boolean) {
+  color: var(--code-atom);
+}
+
+body :is(.markdown-preview-view, .markdown-rendered) pre[class*="language-"] > code .token.number {
+  color: var(--code-value);
+}
+
+body :is(.markdown-preview-view, .markdown-rendered) pre[class*="language-"] > code :is(.token.string, .token.char) {
+  color: var(--code-string);
+}
+
+body :is(.markdown-preview-view, .markdown-rendered) pre[class*="language-"] > code .token.comment {
+  color: var(--code-comment);
+}
