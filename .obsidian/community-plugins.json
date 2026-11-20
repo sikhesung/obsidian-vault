@@ -2,5 +2,6 @@
   "dataview",
   "templater-obsidian",
   "obsidian-style-settings",
-  "highlightr-plugin"
+  "highlightr-plugin",
+  "obsidian-git"
 ]
