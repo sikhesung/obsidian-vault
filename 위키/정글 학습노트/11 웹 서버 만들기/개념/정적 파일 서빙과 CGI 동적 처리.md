@@ -36,6 +36,20 @@ await dv.view("템플릿/경과일")
 3. **CGI 실행과 좀비 방지:** 부모가 `pipe()` 2개를 만들고 `fork()` 후 자식이 `dup2()`로 `stdin`/`stdout`을 파이프로 바꾼 뒤 `setenv()` + `execve()`를 실행한다. 종료 후 부모가 `waitpid()`로 수거하지 않으면 커널 프로세스 테이블에 좀비 프로세스가 쌓여 PID가 고갈된다.
 4. **자원 누수 방지:** `goto cleanup` 패턴으로 에러가 발생해도 `free(file_buf)`와 `close(filefd)`를 누락 없이 실행한다.
 
+### 2026-11-21 보강
+
+- **CS:APP 11.5.4 CGI 환경변수(그림 11.26) ↔ 내장 `app.c` 대응:**
+  - `QUERY_STRING` → `req->query` (`GET /api/add?a=1&b=2`)
+  - `SERVER_PORT` → `instance_port` 인자 → 모든 `/api/` 응답(4xx 포함)의 `X-Instance: <port>` 헤더
+  - `REQUEST_METHOD` → `req->method` (`GET`/`HEAD`/`POST` 분기, 불일치 시 `405` + `Allow`)
+  - `CONTENT_LENGTH` + `stdin` → `req->body` + `req->body_len` (`POST /api/echo`)
+  - 출력: `dup2(fd, STDOUT_FILENO)` + `printf` 대신 `buffer *out`에 `http_append_header` / `http_append_error`로 조립
+- **책 `adder.c`(그림 11.27) 대비 `app.c`에서 꼭 보완할 4가지:**
+  1. `atoi()` 대신 `strtol()`로 빈 문자열·앞공백·쓰레기 문자·`ERANGE` 거절 + 더하기 전에 `LONG_MAX`/`LONG_MIN` 오버플로 검사(실패 시 `400`).
+  2. `POST /api/echo` 본문은 NUL 종료 문자열이 아니므로 `strlen()` 금지, 반드시 `req->body_len` 바이트 그대로 복사.
+  3. `app_match()`는 디코딩된 `req->path`가 아니라 원본 `req->target`으로 `"/api/"`를 검사해 `/%61pi/add` 같은 프록시 우회를 차단.
+  4. `app_handle()`은 `400`/`404`/`405` 오류를 버퍼에 정상 기록한 경우에도 `0`을 반환하고, 버퍼 부족 등으로 실패했을 때만 롤백 후 `-1`을 반환.
+
 ---
 
 ## 관련 노트
