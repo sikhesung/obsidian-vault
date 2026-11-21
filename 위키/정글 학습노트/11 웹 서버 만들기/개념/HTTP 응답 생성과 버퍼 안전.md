@@ -51,6 +51,31 @@ if (n < 0 || (size_t)n >= cap) return -1;  /* 잘려도 "쓰려던 길이"를 �
 
 여러 번 나눠 덧붙이다 중간에 실패하면 반쯤 쓴 응답이 나가면 안 된다. 그래서 "실패하면 버퍼는 호출 전 그대로"를 지킨다. 이때 기준점은 compact로 바뀌는 `len`이 아니라 **남은 바이트 수(`len - off`)**여야 한다. `realloc`·`memmove`가 일어나면 예전 위치와 포인터는 무효가 된다는 점도 같은 원리다.
 
+### 2026-11-21 보강
+
+실제 `http_append_header`를 만들며 정한 것들이다.
+
+- **줄마다 `if (...) goto fail;`인 이유:** 헤더 한 줄을 붙일 때마다 실패할 수 있고, 어디서 실패하든 `fail:`에서 `buffer_rollback(out, mark)` 한 번으로 되돌린다. if문이 많아 보이지만, 정리 코드를 한 곳에 모으는 C의 흔한 방식이다.
+
+```c
+mark = buffer_mark(out);
+if (buffer_appendf(out, "HTTP/1.1 %d %s\r\n", ...) < 0) goto fail;
+...
+return 0;
+fail:
+buffer_rollback(out, mark);
+return -1;
+```
+
+- **헤더 순서:** 상태 줄 → `Date` → `Server` → `Content-Type` → `Content-Length` → `Connection` → `extra_headers` → 빈 줄.
+- **`Date`는 영어 이름을 직접:** `strftime`의 `%a %b`는 locale에 따라 "토", "11월"로 바뀔 수 있다. 그래서 요일·월 배열을 직접 두고 `gmtime_r`로 만든다. 길이는 항상 29자(IMF-fixdate).
+- **길이를 모르면 keep-alive 불가:** `content_length < 0`이면 `Connection: close`를 강제한다. 받는 쪽이 응답 끝을 연결 종료로만 알 수 있기 때문이다.
+- **상태 코드는 100~599:** 상태 줄은 숫자 3자리여야 응답으로 읽힌다. 범위 밖이면 -1.
+- **응답 분할 막기:** 헤더 값에 줄바꿈이 들어가면 그 뒤가 새 헤더나 새 응답이 된다.
+  - `extra_headers`: 모든 `\r` 바로 뒤에 `\n`, `\r` 없는 `\n` 금지, 빈 줄 금지, 마지막도 CRLF로 끝나야 한다. `"Allow: POST\n\r\n"`은 LF만으로 줄을 끊는 클라이언트에게 빈 줄로 보여서 거절한다.
+  - `content_type`: `\r`·`\n`이 있으면 -1.
+- **오류 본문에는 요청 값을 넣지 않는다:** `<html><body><h1>404 Not Found</h1></body></html>\n` 고정. Tiny `clienterror`의 반사형 XSS를 다시 만들지 않는다.
+
 ---
 
 ## 관련 노트
