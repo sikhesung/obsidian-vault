@@ -46,6 +46,12 @@ setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof one);   /* <netinet/tcp.h>
 - 고치는 방법: `TCP_NODELAY` 켜기 (nginx 도 keep-alive 연결에 기본으로 켬), 또는 머리와 본문을 한 번에 보내기 (`writev`, 버퍼에 합치기).
 - `server.c` 는 건호 님 파트라 저장소 코드는 고치지 않고 `docs/benchmark.md` 에 기록만 했다.
 
+### 2026-11-23 보강
+
+- 건호 님 PR #43 이 `conn_open` 에서 받은 연결마다 `TCP_NODELAY` 를 켜서 해결했다. `run.sh` 에 "keep-alive static: no per-request stall" 회귀 검사도 들어갔다.
+- 같은 `ab -k` 로 다시 재니 keep-alive 가 이제 연결 재사용 없음보다 1.7~2.1배 빠르다 (동시성 10: 227 → 61,523 요청/초, p50 44 → 0ms).
+- 내장 앱 응답(`/api/add`)은 머리와 본문을 한 번에 `write` 해서 처음부터 멈춤이 없었다. 멈춤은 **나눠 쓰는** 정적 파일 응답에서만 났다.
+
 ---
 
 ## 관련 노트
