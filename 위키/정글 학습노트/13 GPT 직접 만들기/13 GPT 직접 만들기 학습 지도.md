@@ -19,6 +19,8 @@
 - [[token과 임베딩 공간]]
 - [[중첩(superposition)]]
 - [[byte-level BPE]]
+- [[RAG와 크롤링]]
+- [[MCP (Model Context Protocol)]]
 
 ## 날짜별 대화와 성장
 
