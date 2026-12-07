@@ -21,13 +21,10 @@
 - [[byte-level BPE]]
 - [[RAG와 크롤링]]
 - [[MCP (Model Context Protocol)]]
-- [[다음 token 예측 Dataset과 stride]]
-- [[scaled dot-product attention과 causal mask]]
 
 ## 날짜별 대화와 성장
 
 - [[2026-12-01 gpt-lab 시작과 Transformer 논문 지도]]
 - [[2026-12-02 Day 2 BPE 토크나이저 직접 구현]]
-- [[2026-12-05 Day 3·4 Dataset 점검과 attention 직접 구현]]
 
 [[내가 헷갈렸던 부분]] · [[마지막 기록에서 남은 질문]] · [[어제와 비교한 성장]]
