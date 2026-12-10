@@ -54,13 +54,25 @@ RAG의 핵심(R·A)은 LLM 본체 **안**이 아니라, 사용자 질문이 LLM(
 - **프롬프트에 "검색해줘"라고 쓸 때**: 말 자체가 RAG는 아니며, 실제로 외부 DB·웹 검색 도구가 연결·실행돼 자료를 프롬프트에 넣어 답했을 때 RAG가 동작한 것이다.
 - **사용 여부 확인**: 개발자는 서버 로그로 100% 알 수 있고, 사용자는 UI에 숨겨져 있으면 단정하기 어렵지만 최신 정보·비공개 문서 인용으로 짐작할 수 있다. 대부분 서비스는 신뢰를 위해 출처 링크·검색 상태를 표시한다.
 
+### 2026-12-10 보강
+
+- **원조 RAG (Lewis et al., 2020, arXiv:2005.11401):** 사전 학습된 생성 모델(BART-Large, 파라미터 메모리)과 위키피디아 밀집 벡터 인덱스(DPR + FAISS, 비파라미터 메모리)를 결합했다. 응답 전체에 하나의 문서를 쓰는 `RAG-Sequence`와 토큰마다 다른 문서를 참조할 수 있는 `RAG-Token`을 제안했다.
+- **3대 진화 패러다임 (Gao et al., 2023, arXiv:2312.10997):**
+  1. **Naive RAG:** 청킹 → 임베딩 → Top-K 검색 → 생성의 단순 선형 파이프라인.
+  2. **Advanced RAG:** 검색 전(질의 재작성·HyDE)과 검색 후(Re-ranking·컨텍스트 압축) 최적화 추가.
+  3. **Modular RAG:** 라우팅·자가 반성(Self-RAG)·웹 검색 교정(CRAG)·계층 트리(RAPTOR)·지식 그래프(GraphRAG, LightRAG)·에이전트(Agentic RAG)로 동적 조합.
+- **평가 (RAGAS, arXiv:2309.15217):** 정답 라벨 없이 Faithfulness(충실성), Answer Relevance(답변 관련성), Context Precision/Recall로 검색과 생성을 분리 평가한다.
+
 ---
 
 ## 관련 노트
 
 - [[MCP (Model Context Protocol)]]
+- [[FAISS와 MIPS (최대 내적 탐색)]]
+- [[End-to-End 학습]]
 - [[byte-level BPE]]
 - [[13 GPT 직접 만들기 학습 지도]]
+- [[14 RAG와 MCP 학습 지도]]
 
 ---
 
