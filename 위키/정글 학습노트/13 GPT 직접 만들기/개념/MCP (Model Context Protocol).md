@@ -40,6 +40,13 @@ await dv.view("템플릿/경과일")
 - **보안 위협과 방어 (arXiv:2503.23278, 2504.08623):** 도구 설명에 악성 지시를 숨기는 **Tool Poisoning**과 외부 응답에 삽입되는 **Indirect Prompt Injection**이 대표 위협이다. 상태 변경 도구에 **HITL(사용자 승인)**, **OAuth 2.1**, 서버 샌드박싱을 적용해 방어한다.
 - **RAG-MCP 결합 (arXiv:2505.03275):** MCP 도구가 많아지면 모든 스키마를 프롬프트에 넣느라 토큰이 폭발(Prompt Bloat)하고 정확도가 떨어진다. 도구 메타데이터를 벡터 DB에 색인해 RAG로 필요한 도구만 골라 주입하면 프롬프트 토큰을 50% 이상 줄이고 도구 선택 정확도를 3배 이상(13.62% → 43.13%) 높일 수 있다.
 
+### 2026-12-11 보강
+
+- **과제에서 직접 만든 MCP 서버:** tool 본체(`search_posts`, `get_post`, `summarize_thread`, `suggest_tags`, `detect_duplicate`)를 `call_tool()` 한 곳에 두고, MCP 서버와 Agent가 같은 함수·같은 입력 검증·같은 로그를 공유하게 했다.
+- **입력 검증과 오류 형식:** LLM이 만든 입력은 믿지 않는다(실제로 Gemini가 정수 `16`을 `16.0`으로 보냄). 실패는 항상 `{"ok": false, "error": {"code", "message"}}` 형식으로 돌려줘야 LLM이 이유를 읽고 대처한다.
+- **stdio 서버 주의:** stdio 방식은 stdout이 JSON-RPC 통신 통로라서 `print`를 stdout에 하면 연결이 끊긴다. 로그는 stderr로 보낸다.
+- **SDK 버전 차이:** Python `mcp` 2.x에서는 `FastMCP`가 `MCPServer`(`from mcp.server.mcpserver import MCPServer`)로 이름이 바뀌었다.
+
 ---
 
 ## 관련 노트

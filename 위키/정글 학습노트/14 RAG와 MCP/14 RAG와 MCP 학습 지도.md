@@ -19,6 +19,7 @@
 - [[FAISS와 MIPS (최대 내적 탐색)]]
 - [[End-to-End 학습]]
 - [[AI 에이전트와 Function Calling·ReAct]]
+- [[TF-IDF 로컬 임베딩과 코사인 유사도]]
 
 ## 날짜별 대화와 성장
 
