@@ -48,6 +48,8 @@ await dv.view("템플릿/경과일")
 - **SDK 버전 차이:** Python `mcp` 2.x에서는 `FastMCP`가 `MCPServer`(`from mcp.server.mcpserver import MCPServer`)로 이름이 바뀌었다.
 - **한 문장 정의(직접 다듬음):** MCP는 API·함수·데이터 같은 기능을 이름·설명·입력 형식과 함께 표준 규격으로 포장해, 어떤 AI 앱이든 도구로 연결해 쓰게 하는 프로토콜이다. AI는 요청만 하고 실행은 MCP 서버가 한다.
 - **function calling과의 차이:** "설명서와 함께 포장"은 function calling으로도 할 수 있다. MCP의 차이는 그 포장이 **여러 앱이 공유하는 표준**이라는 점이다.
+- **최신 전송·대화형 규격:** 원격 전송은 `HTTP+SSE`에서 단일 엔드포인트 기반 **Streamable HTTP**(`POST` + 선택적 `GET` SSE, `Origin` 헤더 검증)로 발전했다. 서버 측 `Tools · Resources · Prompts` 외에 클라이언트 측 **`Roots`(폴더 경계)**, **`Sampling`(역방향 LLM 요청)**, **`Elicitation`(실행 중 Form/URL 모드로 사용자 입력 요청)** 기능이 있다.
+- **중간 가로채기(MITM) 방어와 REST API와의 관계:** 원격 MCP는 **HTTPS(TLS) + OAuth 2.1(PKCE) + `Origin` 검증**으로, 로컬 `stdio`는 네트워크 없는 OS 파이프 + 샌드박싱·HITL로 방어한다. MCP는 REST API를 대체하는 기술이 아니라, **기존 REST API 앞단에 AI 전용으로 얹는 어댑터**다.
 
 ---
 
