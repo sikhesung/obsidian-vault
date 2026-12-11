@@ -18,9 +18,11 @@
 - [[MCP (Model Context Protocol)]]
 - [[FAISS와 MIPS (최대 내적 탐색)]]
 - [[End-to-End 학습]]
+- [[AI 에이전트와 Function Calling·ReAct]]
 
 ## 날짜별 대화와 성장
 
 - [[2026-12-10 RAG·MCP 논문 정리와 FAISS·MIPS·End-to-End 이해]]
+- [[2026-12-11 AI 에이전트 개념 정리와 RAG 심화·과제 명세]]
 
 [[내가 헷갈렸던 부분]] · [[마지막 기록에서 남은 질문]] · [[어제와 비교한 성장]]

@@ -63,6 +63,12 @@ RAG의 핵심(R·A)은 LLM 본체 **안**이 아니라, 사용자 질문이 LLM(
   3. **Modular RAG:** 라우팅·자가 반성(Self-RAG)·웹 검색 교정(CRAG)·계층 트리(RAPTOR)·지식 그래프(GraphRAG, LightRAG)·에이전트(Agentic RAG)로 동적 조합.
 - **평가 (RAGAS, arXiv:2309.15217):** 정답 라벨 없이 Faithfulness(충실성), Answer Relevance(답변 관련성), Context Precision/Recall로 검색과 생성을 분리 평가한다.
 
+### 2026-12-11 보강
+
+- **RAGAS 지표 출처 구분:** 원문 논문(`arXiv:2309.15217`)의 핵심 무참조 지표는 `Faithfulness`, `Answer Relevance`, `Context Relevance` 3가지이며, `Context Precision`·`Context Recall`은 같은 저자들의 공식 오픈소스 라이브러리(`docs.ragas.io`)에서 확장된 지표다.
+- **검색·메모리 심화:** 고유명사·에러 코드에 강한 `BM25`와 의미 검색 `Dense(FAISS)`를 `RRF`로 합치는 **Hybrid Search** + **Cross-Encoder Re-ranking**이 실무 표준이다. 메모리 절약 시에도 RAM 압축 검색(Top-100) + SSD 원본 재채점(**Rescoring**)이나 **Matryoshka 임베딩**을 쓰면 정확도를 거의 잃지 않는다.
+- **이론 요약:** 원조 RAG는 검색 문서 $z$를 잠재 변수로 두고 Top-K 마지널라이제이션하며, 학습 시 인덱스 재구축을 피하려 문서 인코더는 고정한다. 정보이론 관점에서 관련 근거 $Z$는 조건부 엔트로피 $H(Y|X,Z)$를 낮춰 환각을 줄이지만, 노이즈 문서는 분포를 왜곡하므로 유사도 임계값(Threshold)이 필수다.
+
 ---
 
 ## 관련 노트
