@@ -46,6 +46,8 @@ await dv.view("템플릿/경과일")
 - **입력 검증과 오류 형식:** LLM이 만든 입력은 믿지 않는다(실제로 Gemini가 정수 `16`을 `16.0`으로 보냄). 실패는 항상 `{"ok": false, "error": {"code", "message"}}` 형식으로 돌려줘야 LLM이 이유를 읽고 대처한다.
 - **stdio 서버 주의:** stdio 방식은 stdout이 JSON-RPC 통신 통로라서 `print`를 stdout에 하면 연결이 끊긴다. 로그는 stderr로 보낸다.
 - **SDK 버전 차이:** Python `mcp` 2.x에서는 `FastMCP`가 `MCPServer`(`from mcp.server.mcpserver import MCPServer`)로 이름이 바뀌었다.
+- **한 문장 정의(직접 다듬음):** MCP는 API·함수·데이터 같은 기능을 이름·설명·입력 형식과 함께 표준 규격으로 포장해, 어떤 AI 앱이든 도구로 연결해 쓰게 하는 프로토콜이다. AI는 요청만 하고 실행은 MCP 서버가 한다.
+- **function calling과의 차이:** "설명서와 함께 포장"은 function calling으로도 할 수 있다. MCP의 차이는 그 포장이 **여러 앱이 공유하는 표준**이라는 점이다.
 
 ---
 
