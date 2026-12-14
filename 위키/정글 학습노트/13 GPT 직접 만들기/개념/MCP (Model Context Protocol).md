@@ -51,6 +51,20 @@ await dv.view("템플릿/경과일")
 - **최신 전송·대화형 규격:** 원격 전송은 `HTTP+SSE`에서 단일 엔드포인트 기반 **Streamable HTTP**(`POST` + 선택적 `GET` SSE, `Origin` 헤더 검증)로 발전했다. 서버 측 `Tools · Resources · Prompts` 외에 클라이언트 측 **`Roots`(폴더 경계)**, **`Sampling`(역방향 LLM 요청)**, **`Elicitation`(실행 중 Form/URL 모드로 사용자 입력 요청)** 기능이 있다.
 - **중간 가로채기(MITM) 방어와 REST API와의 관계:** 원격 MCP는 **HTTPS(TLS) + OAuth 2.1(PKCE) + `Origin` 검증**으로, 로컬 `stdio`는 네트워크 없는 OS 파이프 + 샌드박싱·HITL로 방어한다. MCP는 REST API를 대체하는 기술이 아니라, **기존 REST API 앞단에 AI 전용으로 얹는 어댑터**다.
 
+### 2026-12-14 보강
+
+- **MCP 서버가 필요한지 판단하는 법:** 내 코드가 `import`해서 쓰면 필요 없고, **다른 프로그램**이 요청해서 쓰면 필요하다. 같은 컴퓨터인지가 아니라 **같은 프로그램인지**를 본다.
+
+```text
+웹 Agent(agent.py) ───바로 호출───────→ mcp_tools.py → DB
+Claude Desktop ──MCP──→ mcp_server.py ─→ mcp_tools.py → DB
+```
+
+- **Flask에 빗대면:** 브라우저가 게시판을 보려면 Flask 서버(`app.py`)가 켜져 있어야 하듯, Claude Desktop이 내 도구를 쓰려면 MCP 서버(`mcp_server.py`)가 있어야 한다. 다만 stdio 방식에서는 클라이언트가 서버를 자식 프로세스로 직접 켜 주므로 미리 켜 둘 필요가 없다.
+- **필수 요소:** 서버, 클라이언트, 연결 통로(stdio 또는 HTTP), 정해진 메시지 형식(JSON-RPC).
+- **선택 요소:** LLM(도구를 알아서 고르게 할 때), API 키와 DB(해당 기능을 쓸 때), HTTP 연결과 인증(다른 컴퓨터에서 접속할 때).
+- **문제가 생기면 단계부터 나눈다:** 도구 목록도 안 나오면 서버 실행과 연결을, 목록은 나오는데 결과가 이상하면 입력값 → DB → 도구 코드 순서로 본다.
+
 ---
 
 ## 관련 노트
