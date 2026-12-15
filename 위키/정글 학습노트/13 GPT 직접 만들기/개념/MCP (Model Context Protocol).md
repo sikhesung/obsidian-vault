@@ -75,6 +75,7 @@ Claude Desktop ──MCP──→ mcp_server.py ─→ mcp_tools.py → DB
 - **게시판 MCP 서버에 prompt 4개 추가:** `check_draft`(새 글 중복 확인), `weekly_report`, `thread_summary`, `moderation`. prompt를 고르면 서버가 Agent의 지시문과 요청 문장을 합친 메시지를 돌려주므로 Agent와 같은 기준으로 답하게 된다.
 - **prompt 인자는 항상 글자로 온다:** 글 번호도 `"16"`처럼 들어오므로 서버가 양의 정수인지 직접 검사한다. 없는 prompt, 빠진 필수 인자, 숫자가 아닌 글 번호는 JSON-RPC 오류 `-32602`(잘못된 인자)로 거절한다.
 - Claude Code에서는 서버의 prompt가 `/mcp__서버이름__prompt이름` 슬래시 명령으로 나타난다고 한다. 우리 서버로 직접 확인하지는 않았다.
+- **최신 스펙(2026-07-28)에서 바뀐 점:** 세션이 없어져서 위의 "Client(세션 유지)" 설명은 옛 버전 기준이다. 12-11에 적은 Roots·Sampling은 Logging과 함께 폐기 예정이 됐다. → [[MCP 스펙 버전별 변화]]
 
 ---
 
