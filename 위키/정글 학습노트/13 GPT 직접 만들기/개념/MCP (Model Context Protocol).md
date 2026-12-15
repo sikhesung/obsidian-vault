@@ -85,6 +85,9 @@ Claude Desktop ──MCP──→ mcp_server.py ─→ mcp_tools.py → DB
   - 12-11 날짜 노트의 "명세가 빠르게 바뀐다": 지금은 최소 12개월 폐기 유예 정책과 정해진 릴리스 주기가 생겨, 바뀔 일을 미리 알 수 있다.
 - **OAuth 쪽 새 내용:** 12-11의 OAuth 2.1 + PKCE 설명은 지금도 맞다. 다만 클라이언트가 스스로 등록하는 Dynamic Client Registration은 폐기 예정이 됐고, 클라이언트가 자기 정보를 URL로 알려 주는 **Client ID Metadata Documents**가 권장 방식이다.
 - **우리 서버로 확인한 것:** SDK 2.3.0 서버는 옛 방식(`initialize`, 2025-11-25)과 새 방식(`server/discover`, 2026-07-28)을 둘 다 받는다. 테스트가 옛 방식으로만 붙고 있어서 `discover()`로 바꿨다.
+- **게시판 MCP 서버에 resource 추가:** 글 하나가 `board://posts/{id}` 주소 하나다. 서버가 내놓는 것은 세 가지다: 목록(`resources/list`, 50개씩 → [[페이지네이션 (목록을 나눠 보내기)]]), 주소 틀(`resources/templates/list`), 읽기(`resources/read`). 읽기는 tool과 같은 `call_tool("get_post")`를 거쳐서 숨긴 글은 없는 글로 보고, 읽은 기록도 `tool_logs`에 남는다.
+- **resource 주소는 서버가 직접 검사한다:** 클라이언트는 아무 주소나 보낼 수 있다. 그래서 `board://posts/` 뒤가 양의 정수가 아니면 `-32602`로 거절한다. `file:///etc/passwd` 같은 다른 주소도 마찬가지다. `"²".isdigit()`은 `True`인데 `int("²")`는 실패하므로, 숫자 검사에 `isascii()`도 함께 쓴다.
+- Claude Code에서는 `@서버이름:주소`로 resource를 대화에 붙인다고 한다. 우리 서버로는 아직 확인하지 않았다.
 
 ---
 
