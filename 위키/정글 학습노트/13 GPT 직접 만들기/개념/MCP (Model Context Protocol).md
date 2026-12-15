@@ -76,6 +76,15 @@ Claude Desktop ──MCP──→ mcp_server.py ─→ mcp_tools.py → DB
 - **prompt 인자는 항상 글자로 온다:** 글 번호도 `"16"`처럼 들어오므로 서버가 양의 정수인지 직접 검사한다. 없는 prompt, 빠진 필수 인자, 숫자가 아닌 글 번호는 JSON-RPC 오류 `-32602`(잘못된 인자)로 거절한다.
 - Claude Code에서는 서버의 prompt가 `/mcp__서버이름__prompt이름` 슬래시 명령으로 나타난다고 한다. 우리 서버로 직접 확인하지는 않았다.
 - **최신 스펙(2026-07-28)에서 바뀐 점:** 세션이 없어져서 위의 "Client(세션 유지)" 설명은 옛 버전 기준이다. 12-11에 적은 Roots·Sampling은 Logging과 함께 폐기 예정이 됐다. → [[MCP 스펙 버전별 변화]]
+- **위 설명 중 지금과 다른 것 (최신 스펙과 대조):**
+  - 12-10의 "`Tools`(상태 변경·실행 함수)": tool이 꼭 무언가를 바꾸지는 않는다. 우리 tool 5개는 모두 읽기만 한다. 셋을 나누는 기준은 위의 **누가 고르느냐**다.
+  - 12-10의 "원격 `HTTP+SSE`": 2025-03에 Streamable HTTP로 대체됐고, 2026-07-28에서 공식 폐기 예정(Deprecated)이 됐다.
+  - 12-11의 "Streamable HTTP = `POST` + 선택적 `GET` SSE": GET 알림 스트림은 `subscriptions/listen`으로 바뀌었다. 끊긴 스트림 이어 받기(`Last-Event-ID`)는 없어졌고, 요청마다 `Mcp-Method`·`Mcp-Name` 헤더가 필수다.
+  - 12-11의 "Sampling·Elicitation = 서버가 먼저 보내는 역방향 요청": 이제 서버는 `input_required` 결과를 돌려주고, 클라이언트가 답을 채워 원래 요청을 다시 보낸다(MRTR).
+  - 12-11 날짜 노트의 "stdio 방어에 `Roots` 사용": Roots가 폐기 예정이라, 서버가 볼 폴더 범위는 tool 인자나 설정으로 정한다.
+  - 12-11 날짜 노트의 "명세가 빠르게 바뀐다": 지금은 최소 12개월 폐기 유예 정책과 정해진 릴리스 주기가 생겨, 바뀔 일을 미리 알 수 있다.
+- **OAuth 쪽 새 내용:** 12-11의 OAuth 2.1 + PKCE 설명은 지금도 맞다. 다만 클라이언트가 스스로 등록하는 Dynamic Client Registration은 폐기 예정이 됐고, 클라이언트가 자기 정보를 URL로 알려 주는 **Client ID Metadata Documents**가 권장 방식이다.
+- **우리 서버로 확인한 것:** SDK 2.3.0 서버는 옛 방식(`initialize`, 2025-11-25)과 새 방식(`server/discover`, 2026-07-28)을 둘 다 받는다. 테스트가 옛 방식으로만 붙고 있어서 `discover()`로 바꿨다.
 
 ---
 

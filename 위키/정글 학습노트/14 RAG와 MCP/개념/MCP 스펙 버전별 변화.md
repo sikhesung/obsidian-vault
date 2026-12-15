@@ -34,6 +34,8 @@ MCP 스펙은 날짜를 버전 이름으로 쓴다(예: `2025-06-18`). 최신 �
 - **MRTR (여러 번 주고받는 요청):** 서버가 먼저 `elicitation/create`, `sampling/createMessage`를 보내지 않는다. 대신 `input_required` 결과를 돌려주고, 클라이언트가 답을 채워 원래 요청을 다시 보낸다.
 - **목록 캐시:** `tools/list`, `prompts/list`, `resources/list` 결과에 `ttlMs`와 `cacheScope`를 꼭 넣는다.
 - **폐기 예정:** Roots, Sampling, Logging이 폐기 예정(Deprecated)이 됐다. 폐기 예정 기능도 최소 12개월은 동작한다.
+- **전송:** Streamable HTTP의 GET 알림 스트림이 `subscriptions/listen`으로 바뀌었고, `Last-Event-ID` 이어 받기는 없어졌다. POST 요청에는 `Mcp-Method`·`Mcp-Name` 헤더가 필수다.
+- **인증:** Dynamic Client Registration이 폐기 예정이 되고, Client ID Metadata Documents가 권장 방식이 됐다.
 - **확장:** capabilities에 `extensions` 필드가 생겼다. MCP Apps(도구가 대화 안에 UI를 띄움, 2026-01)가 첫 공식 확장이고, tasks도 핵심 스펙에서 빠져 확장으로 옮겨졌다.
 
 **비유:** 전에는 상담원과 전화를 계속 연결해 두고 이야기했다. 지금은 매번 보내는 사람 정보를 적은 편지를 보내는 방식이라, 어느 상담원(서버)이 받아도 바로 처리할 수 있다. 그래서 서버를 여러 대로 늘리기 쉽다.
