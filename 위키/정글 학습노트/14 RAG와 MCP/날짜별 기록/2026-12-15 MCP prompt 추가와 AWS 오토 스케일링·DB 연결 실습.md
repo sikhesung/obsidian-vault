@@ -5,7 +5,8 @@ tags:
   - auto-scaling
   - rds
 studied: 2026-12-15
-reviewed: []
+reviewed:
+  - 2026-12-16
 ---
 ```dataviewjs
 await dv.view("템플릿/경과일")
